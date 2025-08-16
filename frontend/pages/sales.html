@@ -1,0 +1,265 @@
+<div class="page-header">
+    <h2><i class="fas fa-cash-register"></i> Sales Management</h2>
+    <div class="header-actions">
+        <button id="new-sale-btn" class="btn btn-primary">
+            <i class="fas fa-plus"></i> New Sale
+        </button>
+        <button id="sales-report-btn" class="btn btn-secondary">
+            <i class="fas fa-chart-bar"></i> Sales Report
+        </button>
+    </div>
+</div>
+
+<div class="sales-filters">
+    <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" id="sales-search" placeholder="Search sales...">
+    </div>
+    
+    <div class="filter-group">
+        <label for="sales-date-range">Date Range:</label>
+        <select id="sales-date-range" class="form-control">
+            <option value="today">Today</option>
+            <option value="yesterday">Yesterday</option>
+            <option value="this-week" selected>This Week</option>
+            <option value="last-week">Last Week</option>
+            <option value="this-month">This Month</option>
+            <option value="last-month">Last Month</option>
+            <option value="custom">Custom Range</option>
+        </select>
+    </div>
+    
+    <div id="custom-date-range" class="filter-group hidden">
+        <label for="start-date">From:</label>
+        <input type="date" id="start-date" class="form-control">
+        <label for="end-date">To:</label>
+        <input type="date" id="end-date" class="form-control">
+    </div>
+    
+    <button id="apply-sales-filters" class="btn btn-primary">
+        <i class="fas fa-filter"></i> Apply
+    </button>
+</div>
+
+<div class="sales-stats">
+    <div class="stat-card">
+        <div class="stat-icon total-sales">
+            <i class="fas fa-shopping-cart"></i>
+        </div>
+        <div class="stat-info">
+            <h3 id="total-sales-count">0</h3>
+            <p>Total Sales</p>
+        </div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-icon revenue">
+            <i class="fas fa-money-bill-wave"></i>
+        </div>
+        <div class="stat-info">
+            <h3 id="total-revenue">₵0.00</h3>
+            <p>Total Revenue</p>
+        </div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-icon average-sale">
+            <i class="fas fa-calculator"></i>
+        </div>
+        <div class="stat-info">
+            <h3 id="average-sale">₵0.00</h3>
+            <p>Average Sale</p>
+        </div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-icon items-sold">
+            <i class="fas fa-box"></i>
+        </div>
+        <div class="stat-info">
+            <h3 id="items-sold">0</h3>
+            <p>Items Sold</p>
+        </div>
+    </div>
+</div>
+
+<div class="sales-table-container">
+    <table id="sales-table" class="data-table">
+        <thead>
+            <tr>
+                <th>Sale ID</th>
+                <th>Date</th>
+                <th>Customer</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Payment Method</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="sales-tbody">
+            <tr>
+                <td colspan="8" class="text-center">
+                    <div class="loading">
+                        <i class="fas fa-spinner fa-spin"></i> Loading sales...
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <div class="table-footer">
+        <div class="table-info">
+            Showing <span id="sales-showing-count">0</span> of <span id="sales-total-count">0</span> sales
+        </div>
+        <div class="pagination">
+            <button id="sales-prev-page" class="btn btn-sm" disabled>
+                <i class="fas fa-chevron-left"></i> Previous
+            </button>
+            <span id="sales-page-info">Page 1</span>
+            <button id="sales-next-page" class="btn btn-sm" disabled>
+                Next <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Sale Details Modal -->
+<div id="sale-details-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Sale Details - <span id="sale-id"></span></h3>
+            <div class="sale-status">
+                <span class="status-badge" id="sale-status">Completed</span>
+            </div>
+            <button class="close-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="sale-details">
+                <div class="sale-info">
+                    <div class="info-row">
+                        <span class="info-label">Date:</span>
+                        <span id="sale-date" class="info-value"></span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Customer:</span>
+                        <span id="sale-customer" class="info-value"></span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Cashier:</span>
+                        <span id="sale-cashier" class="info-value"></span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Payment Method:</span>
+                        <span id="sale-payment-method" class="info-value"></span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Payment Status:</span>
+                        <span id="sale-payment-status" class="info-value"></span>
+                    </div>
+                </div>
+                
+                <div class="sale-items">
+                    <h4>Items Sold</h4>
+                    <table class="items-table">
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Quantity</th>
+                                <th>Unit Price</th>
+                                <th>Discount</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sale-items-tbody">
+                            <!-- Items will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="sale-totals">
+                    <div class="total-row">
+                        <span>Subtotal:</span>
+                        <span id="sale-subtotal">₵0.00</span>
+                    </div>
+                    <div class="total-row">
+                        <span>Tax (12.5%):</span>
+                        <span id="sale-tax">₵0.00</span>
+                    </div>
+                    <div class="total-row">
+                        <span>Discount:</span>
+                        <span id="sale-discount">-₵0.00</span>
+                    </div>
+                    <div class="total-row grand-total">
+                        <span>Total:</span>
+                        <span id="sale-total">₵0.00</span>
+                    </div>
+                    <div class="total-row">
+                        <span>Amount Paid:</span>
+                        <span id="sale-amount-paid">₵0.00</span>
+                    </div>
+                    <div class="total-row">
+                        <span>Change:</span>
+                        <span id="sale-change">₵0.00</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sale-actions">
+                <button id="print-receipt" class="btn btn-primary">
+                    <i class="fas fa-print"></i> Print Receipt
+                </button>
+                <button id="email-receipt" class="btn btn-secondary">
+                    <i class="fas fa-envelope"></i> Email Receipt
+                </button>
+                <button id="refund-sale" class="btn btn-danger">
+                    <i class="fas fa-undo"></i> Process Refund
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Process Refund Modal -->
+<div id="refund-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Process Refund</h3>
+            <button class="close-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="refund-form">
+                <div class="form-group">
+                    <label for="refund-amount">Refund Amount (₵)</label>
+                    <input type="number" id="refund-amount" min="0.01" step="0.01" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="refund-reason">Reason for Refund</label>
+                    <select id="refund-reason" required>
+                        <option value="">Select a reason</option>
+                        <option value="customer-request">Customer Request</option>
+                        <option value="defective">Defective Product</option>
+                        <option value="wrong-item">Wrong Item Received</option>
+                        <option value="duplicate">Duplicate Charge</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="refund-notes">Additional Notes</label>
+                    <textarea id="refund-notes" rows="3"></textarea>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancel-refund">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                    <button type="submit" class="btn btn-danger">
+                        <i class="fas fa-undo"></i> Process Refund
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

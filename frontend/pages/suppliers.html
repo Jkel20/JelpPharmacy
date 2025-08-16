@@ -1,0 +1,410 @@
+<div class="page-header">
+    <h2><i class="fas fa-truck"></i> Supplier Management</h2>
+    <div class="header-actions">
+        <button id="add-supplier-btn" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Add Supplier
+        </button>
+        <button id="import-suppliers-btn" class="btn btn-secondary">
+            <i class="fas fa-file-import"></i> Import
+        </button>
+    </div>
+</div>
+
+<div class="suppliers-filters">
+    <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" id="suppliers-search" placeholder="Search suppliers...">
+    </div>
+    
+    <div class="filter-group">
+        <label for="supplier-category">Category:</label>
+        <select id="supplier-category" class="form-control">
+            <option value="">All Categories</option>
+            <option value="pharmaceutical">Pharmaceutical</option>
+            <option value="medical">Medical Equipment</option>
+            <option value="surgical">Surgical Supplies</option>
+            <option value="laboratory">Laboratory</option>
+            <option value="other">Other</option>
+        </select>
+    </div>
+    
+    <button id="apply-supplier-filters" class="btn btn-primary">
+        <i class="fas fa-filter"></i> Apply Filters
+    </button>
+</div>
+
+<div class="suppliers-stats">
+    <div class="stat-card">
+        <div class="stat-icon total">
+            <i class="fas fa-truck"></i>
+        </div>
+        <div class="stat-info">
+            <h3 id="total-suppliers">0</h3>
+            <p>Total Suppliers</p>
+        </div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-icon active">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <div class="stat-info">
+            <h3 id="active-suppliers">0</h3>
+            <p>Active</p>
+        </div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-icon pending">
+            <i class="fas fa-clock"></i>
+        </div>
+        <div class="stat-info">
+            <h3 id="pending-orders">0</h3>
+            <p>Pending Orders</p>
+        </div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-icon due">
+            <i class="fas fa-exclamation-triangle"></i>
+        </div>
+        <div class="stat-info">
+            <h3 id="due-payments">₵0.00</h3>
+            <p>Due Payments</p>
+        </div>
+    </div>
+</div>
+
+<div class="suppliers-table-container">
+    <table id="suppliers-table" class="data-table">
+        <thead>
+            <tr>
+                <th>Supplier Name</th>
+                <th>Contact Person</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>Category</th>
+                <th>Products</th>
+                <th>Last Order</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="suppliers-tbody">
+            <tr>
+                <td colspan="9" class="text-center">
+                    <div class="loading">
+                        <i class="fas fa-spinner fa-spin"></i> Loading suppliers...
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <div class="table-footer">
+        <div class="table-info">
+            Showing <span id="suppliers-showing-count">0</span> of <span id="suppliers-total-count">0</span> suppliers
+        </div>
+        <div class="pagination">
+            <button id="suppliers-prev-page" class="btn btn-sm" disabled>
+                <i class="fas fa-chevron-left"></i> Previous
+            </button>
+            <span id="suppliers-page-info">Page 1</span>
+            <button id="suppliers-next-page" class="btn btn-sm" disabled>
+                Next <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Add/Edit Supplier Modal -->
+<div id="supplier-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="supplier-modal-title">Add New Supplier</h3>
+            <button class="close-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="supplier-form">
+                <input type="hidden" id="supplier-id">
+                
+                <div class="form-group">
+                    <label for="supplier-name">Supplier Name *</label>
+                    <input type="text" id="supplier-name" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="contact-person">Contact Person *</label>
+                        <input type="text" id="contact-person" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-position">Position</label>
+                        <input type="text" id="contact-position">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="supplier-phone">Phone *</label>
+                        <input type="tel" id="supplier-phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="supplier-email">Email</label>
+                        <input type="email" id="supplier-email">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="supplier-category">Category *</label>
+                        <select id="supplier-category" required>
+                            <option value="">Select Category</option>
+                            <option value="pharmaceutical">Pharmaceutical</option>
+                            <option value="medical">Medical Equipment</option>
+                            <option value="surgical">Surgical Supplies</option>
+                            <option value="laboratory">Laboratory</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="supplier-status">Status *</label>
+                        <select id="supplier-status" required>
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                            <option value="on-hold">On Hold</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="supplier-address">Address</label>
+                    <textarea id="supplier-address" rows="2"></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="supplier-city">City</label>
+                        <input type="text" id="supplier-city">
+                    </div>
+                    <div class="form-group">
+                        <label for="supplier-country">Country</label>
+                        <input type="text" id="supplier-country" value="Ghana">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="supplier-website">Website</label>
+                    <input type="url" id="supplier-website" placeholder="https://">
+                </div>
+                
+                <div class="form-group">
+                    <label for="supplier-notes">Notes</label>
+                    <textarea id="supplier-notes" rows="3"></textarea>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancel-supplier">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Save Supplier
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Supplier Details Modal -->
+<div id="supplier-details-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="supplier-details-name">Supplier Details</h3>
+            <div class="supplier-status">
+                <span class="status-badge" id="supplier-status-badge">Active</span>
+            </div>
+            <button class="close-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="supplier-details-tabs">
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="overview">Overview</button>
+                    <button class="tab-btn" data-tab="products">Products</button>
+                    <button class="tab-btn" data-tab="orders">Orders</button>
+                    <button class="tab-btn" data-tab="payments">Payments</button>
+                    <button class="tab-btn" data-tab="documents">Documents</button>
+                </div>
+                
+                <div class="tab-content">
+                    <div id="overview-tab" class="tab-pane active">
+                        <div class="supplier-info">
+                            <div class="info-section">
+                                <h4>Contact Information</h4>
+                                <p><strong>Contact Person:</strong> <span id="detail-contact-person"></span></p>
+                                <p><strong>Position:</strong> <span id="detail-position"></span></p>
+                                <p><strong>Phone:</strong> <span id="detail-phone"></span></p>
+                                <p><strong>Email:</strong> <span id="detail-email"></span></p>
+                                <p><strong>Website:</strong> <a href="#" id="detail-website" target="_blank"></a></p>
+                            </div>
+                            
+                            <div class="info-section">
+                                <h4>Address</h4>
+                                <p id="detail-address"></p>
+                                <p><span id="detail-city"></span>, <span id="detail-country"></span></p>
+                            </div>
+                            
+                            <div class="info-section">
+                                <h4>Additional Information</h4>
+                                <p><strong>Category:</strong> <span id="detail-category"></span></p>
+                                <p><strong>Status:</strong> <span id="detail-status"></span></p>
+                                <p><strong>Date Added:</strong> <span id="detail-date-added"></span></p>
+                                <p><strong>Last Order:</strong> <span id="detail-last-order"></span></p>
+                            </div>
+                            
+                            <div class="info-section full-width">
+                                <h4>Notes</h4>
+                                <div id="detail-notes" class="notes-content"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="products-tab" class="tab-pane">
+                        <div class="supplier-products">
+                            <div class="table-actions">
+                                <button id="add-product-btn" class="btn btn-sm btn-primary">
+                                    <i class="fas fa-plus"></i> Add Product
+                                </button>
+                            </div>
+                            
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Product Name</th>
+                                        <th>Category</th>
+                                        <th>Unit Price</th>
+                                        <th>MOQ</th>
+                                        <th>Lead Time</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="supplier-products-tbody">
+                                    <tr>
+                                        <td colspan="6" class="text-center">
+                                            <div class="loading">
+                                                <i class="fas fa-spinner fa-spin"></i> Loading products...
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div id="orders-tab" class="tab-pane">
+                        <div class="supplier-orders">
+                            <div class="table-actions">
+                                <button id="new-order-btn" class="btn btn-sm btn-primary">
+                                    <i class="fas fa-plus"></i> New Order
+                                </button>
+                            </div>
+                            
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Order #</th>
+                                        <th>Date</th>
+                                        <th>Items</th>
+                                        <th>Total</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="supplier-orders-tbody">
+                                    <tr>
+                                        <td colspan="6" class="text-center">
+                                            <div class="loading">
+                                                <i class="fas fa-spinner fa-spin"></i> Loading orders...
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div id="payments-tab" class="tab-pane">
+                        <div class="supplier-payments">
+                            <div class="payment-summary">
+                                <div class="summary-card">
+                                    <h5>Total Purchases</h5>
+                                    <div class="amount" id="total-purchases">₵0.00</div>
+                                </div>
+                                <div class="summary-card">
+                                    <h5>Amount Paid</h5>
+                                    <div class="amount" id="amount-paid">₵0.00</div>
+                                </div>
+                                <div class="summary-card">
+                                    <h5>Balance Due</h5>
+                                    <div class="amount due" id="balance-due">₵0.00</div>
+                                </div>
+                                <div class="summary-actions">
+                                    <button id="record-payment-btn" class="btn btn-primary">
+                                        <i class="fas fa-money-bill-wave"></i> Record Payment
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <h4>Payment History</h4>
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Payment #</th>
+                                        <th>Amount</th>
+                                        <th>Method</th>
+                                        <th>Reference</th>
+                                        <th>Notes</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="payment-history-tbody">
+                                    <tr>
+                                        <td colspan="6" class="text-center">
+                                            <div class="loading">
+                                                <i class="fas fa-spinner fa-spin"></i> Loading payment history...
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div id="documents-tab" class="tab-pane">
+                        <div class="supplier-documents">
+                            <div class="upload-area" id="document-upload-area">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Drag & drop files here or click to browse</p>
+                                <input type="file" id="document-upload" multiple style="display: none;">
+                            </div>
+                            
+                            <div class="documents-list" id="documents-list">
+                                <div class="loading">
+                                    <i class="fas fa-spinner fa-spin"></i> Loading documents...
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" id="print-supplier-details">
+                <i class="fas fa-print"></i> Print
+            </button>
+            <button class="btn btn-primary" id="edit-supplier-details">
+                <i class="fas fa-edit"></i> Edit
+            </button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pharmacy Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dynamic-images.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-spinner">
+            <i class="fas fa-pills"></i>
+            <p>Loading Pharmacy System...</p>
+        </div>
+    </div>
+
+    <!-- Login Screen -->
+    <div id="login-screen" class="login-screen">
+        <div class="login-container">
+            <div class="login-header">
+                <i class="fas fa-hospital-symbol"></i>
+                <h1>Pharmacy Management System</h1>
+                <p>Streamlining pharmacy operations with modern technology</p>
+            </div>
+            
+            <form id="login-form" class="login-form">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <div class="input-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="email" name="email" required placeholder="Enter your email">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <div class="password-input-container">
+                        <input type="password" id="loginPassword" name="password" required>
+                        <button type="button" class="password-toggle" onclick="togglePasswordVisibility('loginPassword')">
+                            <i class="fas fa-eye" id="loginPassword-icon"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <button type="submit" class="login-btn">
+                    <span>Sign In</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+            
+            <div class="login-footer">
+                <p><a href="#" onclick="showForgotPassword()">Forgot Password?</a></p>
+                <p>Don't have an account? <a href="#" onclick="showSignup()">Sign up here</a></p>
+            </div>
+        </div>
+
+        <!-- Forgot Password Form -->
+        <div id="forgot-password-form" class="auth-form hidden">
+            <div class="auth-header">
+                <h2>Reset Password</h2>
+                <p>Enter your email address to receive a password reset link</p>
+            </div>
+            
+            <form id="forgot-form" class="login-form">
+                <div class="form-group">
+                    <label for="forgotEmail">Email Address</label>
+                    <div class="input-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="forgotEmail" name="email" required placeholder="Enter your email">
+                    </div>
+                </div>
+                
+                <button type="submit" class="login-btn">
+                    <span>Send Reset Link</span>
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </form>
+            
+            <div class="login-footer">
+                <p><a href="#" onclick="showLogin()">Back to Login</a></p>
+            </div>
+        </div>
+
+        <!-- Reset Password Form -->
+        <div id="reset-password-form" class="auth-form hidden">
+            <div class="auth-header">
+                <h2>Set New Password</h2>
+                <p>Enter your new password below</p>
+            </div>
+            
+            <form id="reset-form" class="login-form">
+                <div class="form-group">
+                    <label for="newPassword">New Password</label>
+                    <div class="password-input-container">
+                        <input type="password" id="newPassword" name="password" required minlength="6">
+                        <button type="button" class="password-toggle" onclick="togglePasswordVisibility('newPassword')">
+                            <i class="fas fa-eye" id="newPassword-icon"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <div class="password-input-container">
+                        <input type="password" id="confirmPassword" name="confirmPassword" required minlength="6">
+                        <button type="button" class="password-toggle" onclick="togglePasswordVisibility('confirmPassword')">
+                            <i class="fas fa-eye" id="confirmPassword-icon"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <button type="submit" class="login-btn">
+                    <span>Reset Password</span>
+                    <i class="fas fa-check"></i>
+                </button>
+            </form>
+        </div>
+
+        <!-- Signup Form -->
+        <div id="signup-form" class="auth-form hidden">
+            <div class="auth-header">
+                <h2>Create Account</h2>
+                <p>Join our pharmacy management system</p>
+            </div>
+            
+            <form id="register-form" class="login-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name</label>
+                        <input type="text" id="firstName" name="firstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name</label>
+                        <input type="text" id="lastName" name="lastName" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupEmail">Email Address</label>
+                    <div class="input-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="signupEmail" name="email" required placeholder="Enter your email">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <div class="password-input-container">
+                        <input type="password" id="signupPassword" name="password" required minlength="6">
+                        <button type="button" class="password-toggle" onclick="togglePasswordVisibility('signupPassword')">
+                            <i class="fas fa-eye" id="signupPassword-icon"></i>
+                        </button>
+                    </div>
+                    <small>Password must be at least 6 characters long</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+233 XX XXX XXXX">
+                </div>
+                
+                <div class="form-group">
+                    <label for="role">Role</label>
+                    <select id="role" name="role" required>
+                        <option value="">Select Role</option>
+                        <option value="cashier">Cashier</option>
+                        <option value="pharmacist">Pharmacist</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="login-btn">
+                    <span>Create Account</span>
+                    <i class="fas fa-user-plus"></i>
+                </button>
+            </form>
+            
+            <div class="login-footer">
+                <p>Already have an account? <a href="#" onclick="showLogin()">Sign in here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="main-app" class="main-app hidden">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-pills"></i>
+                <span>PharmaSys</span>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="#dashboard" class="nav-link active" data-page="dashboard">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Dashboard</span>
+                    </a></li>
+                    
+                    <li><a href="#inventory" class="nav-link" data-page="inventory">
+                        <i class="fas fa-boxes"></i>
+                        <span>Inventory</span>
+                    </a></li>
+                    
+                    <li><a href="#sales" class="nav-link" data-page="sales">
+                        <i class="fas fa-cash-register"></i>
+                        <span>Sales</span>
+                    </a></li>
+                    
+                    <li><a href="#prescriptions" class="nav-link" data-page="prescriptions">
+                        <i class="fas fa-prescription-bottle"></i>
+                        <span>Prescriptions</span>
+                    </a></li>
+                    
+                    <li><a href="#users" class="nav-link" data-page="users">
+                        <i class="fas fa-users"></i>
+                        <span>Users</span>
+                    </a></li>
+                    
+                    <li><a href="#suppliers" class="nav-link" data-page="suppliers">
+                        <i class="fas fa-truck"></i>
+                        <span>Suppliers</span>
+                    </a></li>
+                    <li class="nav-item">
+                    <a href="#search" class="nav-link" data-page="search">
+                        <i class="fas fa-search"></i>
+                        <span>Drug Search</span>
+                    </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="#reports" class="nav-link" data-page="reports">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Reports</span>
+                    </a>
+                </li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-details">
+                        <span class="user-name" id="user-name">Loading...</span>
+                        <span class="user-role" id="user-role">Loading...</span>
+                    </div>
+                </div>
+                <button class="logout-btn" id="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="sidebar-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 id="page-title">Dashboard</h1>
+                </div>
+                
+                <div class="header-right">
+                    <div class="connection-status" id="connection-status">
+                        <i class="fas fa-circle" id="status-indicator"></i>
+                        <span id="status-text">Connecting...</span>
+                    </div>
+                    
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search products, sales, prescriptions...">
+                    </div>
+                    
+                    <div class="notifications">
+                        <button class="notification-btn">
+                            <i class="fas fa-bell"></i>
+                            <span class="notification-badge">3</span>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="page-content">
+                <!-- Dashboard Page -->
+                <div id="dashboard-page" class="page active">
+                    <div class="dashboard-stats">
+                        <div class="stat-card">
+                            <div class="stat-icon sales">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="today-sales">₵0</h3>
+                                <p>Today's Sales</p>
+                            </div>
+                        </div>
+                            
+                            <div class="stat-card">
+                                <div class="stat-icon connection">
+                                    <i class="fas fa-server"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3 id="backend-status">Testing...</h3>
+                                    <p>Backend Status</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon products">
+                                <i class="fas fa-pills"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="total-products">0</h3>
+                                <p>Total Products</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon prescriptions">
+                                <i class="fas fa-prescription"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="pending-prescriptions">0</h3>
+                                <p>Pending Prescriptions</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon alerts">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="low-stock-count">0</h3>
+                                <p>Low Stock Alerts</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <h3>Recent Sales</h3>
+                                <a href="#sales" class="view-all">View All</a>
+                            </div>
+                            <div class="card-content">
+                                <div id="recent-sales" class="sales-list">
+                                    <div class="loading">Loading sales...</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <h3>Low Stock Products</h3>
+                                <a href="#inventory" class="view-all">View All</a>
+                            </div>
+                            <div class="card-content">
+                                <div id="low-stock-products" class="products-list">
+                                    <div class="loading">Loading products...</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <h3>Expiring Products</h3>
+                                <a href="#inventory" class="view-all">View All</a>
+                            </div>
+                            <div class="card-content">
+                                <div id="expiring-products" class="products-list">
+                                    <div class="loading">Loading products...</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <h3>Recent Prescriptions</h3>
+                                <a href="#prescriptions" class="view-all">View All</a>
+                            </div>
+                            <div class="card-content">
+                                <div id="recent-prescriptions" class="prescriptions-list">
+                                    <div class="loading">Loading prescriptions...</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Search Page -->
+                <div id="search-page" class="page">
+                    <div id="search-container"></div>
+                </div>
+
+                <!-- Other pages will be dynamically loaded -->
+                <div id="inventory-page" class="page">
+                    <div class="page-header">
+                        <h2>Inventory Management</h2>
+                        <p>Manage your pharmacy inventory, track stock levels, and monitor product information</p>
+                    </div>
+                    <div class="inventory-content">
+                        <div class="inventory-stats">
+                            <div class="stat-card">
+                                <h3>Total Products</h3>
+                                <p class="stat-number">0</p>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Low Stock Items</h3>
+                                <p class="stat-number">0</p>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Expiring Soon</h3>
+                                <p class="stat-number">0</p>
+                            </div>
+                        </div>
+                        <div class="inventory-actions">
+                            <button class="btn btn-primary">Add New Product</button>
+                            <button class="btn btn-secondary">Import Products</button>
+                            <button class="btn btn-secondary">Export Inventory</button>
+                        </div>
+                        <div class="inventory-table">
+                            <h3>Product List</h3>
+                            <p>Product data will be loaded here...</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="sales-page" class="page">
+                    <div class="page-header">
+                        <h2>Sales Management</h2>
+                        <p>Process sales, manage transactions, and track revenue</p>
+                    </div>
+                    <div class="sales-content">
+                        <div class="sales-actions">
+                            <button class="btn btn-primary">New Sale</button>
+                            <button class="btn btn-secondary">View Transactions</button>
+                        </div>
+                        <div class="sales-summary">
+                            <h3>Today's Sales</h3>
+                            <p>Sales data will be displayed here...</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="prescriptions-page" class="page">
+                    <div class="page-header">
+                        <h2>Prescription Management</h2>
+                        <p>Handle prescriptions, verify orders, and manage patient information</p>
+                    </div>
+                    <div class="prescriptions-content">
+                        <div class="prescriptions-actions">
+                            <button class="btn btn-primary">New Prescription</button>
+                            <button class="btn btn-secondary">View Pending</button>
+                        </div>
+                        <div class="prescriptions-list">
+                            <h3>Active Prescriptions</h3>
+                            <p>Prescription data will be loaded here...</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="users-page" class="page">
+                    <div class="page-header">
+                        <h2>User Management</h2>
+                        <p>Manage system users, roles, and permissions</p>
+                    </div>
+                    <div class="users-content">
+                        <div class="users-actions">
+                            <button class="btn btn-primary">Add New User</button>
+                            <button class="btn btn-secondary">Manage Roles</button>
+                        </div>
+                        <div class="users-list">
+                            <h3>System Users</h3>
+                            <p>User data will be loaded here...</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="suppliers-page" class="page">
+                    <div class="page-header">
+                        <h2>Supplier Management</h2>
+                        <p>Manage suppliers, track performance, and maintain relationships</p>
+                    </div>
+                    <div class="suppliers-content">
+                        <div class="suppliers-actions">
+                            <button class="btn btn-primary">Add New Supplier</button>
+                            <button class="btn btn-secondary">View Performance</button>
+                        </div>
+                        <div class="suppliers-list">
+                            <h3>Active Suppliers</h3>
+                            <p>Supplier data will be loaded here...</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="reports-page" class="page">
+                    <div class="page-header">
+                        <h2>Reports & Analytics</h2>
+                        <p>Generate reports, view analytics, and track system performance</p>
+                    </div>
+                    <div class="reports-content">
+                        <div class="reports-grid">
+                            <div class="report-card">
+                                <h3>Sales Report</h3>
+                                <p>View detailed sales analytics and trends</p>
+                                <button class="btn btn-primary">Generate</button>
+                            </div>
+                            <div class="report-card">
+                                <h3>Inventory Report</h3>
+                                <p>Current stock levels and product analytics</p>
+                                <button class="btn btn-primary">Generate</button>
+                            </div>
+                            <div class="report-card">
+                                <h3>Financial Report</h3>
+                                <p>Revenue, profit and financial analytics</p>
+                                <button class="btn btn-primary">Generate</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>PharmaSys</h4>
+                    <p>Comprehensive pharmacy management solution for modern healthcare providers in Ghana.</p>
+                    <div class="footer-social">
+                        <a href="#" title="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Features</h4>
+                    <ul>
+                        <li><a href="#inventory">Inventory Management</a></li>
+                        <li><a href="#sales">Sales Processing</a></li>
+                        <li><a href="#prescriptions">Prescription Handling</a></li>
+                        <li><a href="#search">Drug Search</a></li>
+                        <li><a href="#reports">Analytics & Reports</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#help">Help Center</a></li>
+                        <li><a href="#contact">Contact Support</a></li>
+                        <li><a href="#training">Training Resources</a></li>
+                        <li><a href="#api">API Documentation</a></li>
+                        <li><a href="#updates">System Updates</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <div class="contact-info">
+                        <p><i class="fas fa-phone"></i> +233 XX XXX XXXX</p>
+                        <p><i class="fas fa-envelope"></i> support@pharmasys.gh</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Accra, Ghana</p>
+                        <p><i class="fas fa-clock"></i> 24/7 Support Available</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2024 PharmaSys. All rights reserved. | Made with ❤️ for Ghana's healthcare sector</p>
+                    <div class="footer-links">
+                        <a href="#privacy">Privacy Policy</a>
+                        <a href="#terms">Terms of Service</a>
+                        <a href="#security">Security</a>
+                        <a href="#compliance">FDA Compliance</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Modal Container -->
+    <div id="modal-container" class="modal-container"></div>
+
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/receipt.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/dynamic-images.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/production.js"></script>
+</body>
+</html>

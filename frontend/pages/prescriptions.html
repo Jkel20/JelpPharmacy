@@ -1,0 +1,431 @@
+<div class="page-header">
+    <h2><i class="fas fa-prescription-bottle"></i> Prescription Management</h2>
+    <div class="header-actions">
+        <button id="new-prescription-btn" class="btn btn-primary">
+            <i class="fas fa-plus"></i> New Prescription
+        </button>
+        <button id="print-prescriptions-btn" class="btn btn-secondary">
+            <i class="fas fa-print"></i> Print List
+        </button>
+    </div>
+</div>
+
+<div class="prescriptions-filters">
+    <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" id="prescriptions-search" placeholder="Search prescriptions...">
+    </div>
+    
+    <div class="filter-group">
+        <label for="prescription-status">Status:</label>
+        <select id="prescription-status" class="form-control">
+            <option value="all">All Status</option>
+            <option value="pending">Pending</option>
+            <option value="dispensed">Dispensed</option>
+            <option value="cancelled">Cancelled</option>
+            <option value="expired">Expired</option>
+        </select>
+    </div>
+    
+    <div class="filter-group">
+        <label for="prescription-date-range">Date Range:</label>
+        <select id="prescription-date-range" class="form-control">
+            <option value="today">Today</option>
+            <option value="this-week" selected>This Week</option>
+            <option value="this-month">This Month</option>
+            <option value="all">All Time</option>
+            <option value="custom">Custom Range</option>
+        </select>
+    </div>
+    
+    <button id="apply-prescription-filters" class="btn btn-primary">
+        <i class="fas fa-filter"></i> Apply Filters
+    </button>
+</div>
+
+<div class="prescriptions-stats">
+    <div class="stat-card">
+        <div class="stat-icon total">
+            <i class="fas fa-file-prescription"></i>
+        </div>
+        <div class="stat-info">
+            <h3 id="total-prescriptions">0</h3>
+            <p>Total Prescriptions</p>
+        </div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-icon pending">
+            <i class="fas fa-clock"></i>
+        </div>
+        <div class="stat-info">
+            <h3 id="pending-prescriptions">0</h3>
+            <p>Pending</p>
+        </div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-icon dispensed">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <div class="stat-info">
+            <h3 id="dispensed-prescriptions">0</h3>
+            <p>Dispensed</p>
+        </div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-icon expired">
+            <i class="fas fa-exclamation-triangle"></i>
+        </div>
+        <div class="stat-info">
+            <h3 id="expired-prescriptions">0</h3>
+            <p>Expired</p>
+        </div>
+    </div>
+</div>
+
+<div class="prescriptions-table-container">
+    <table id="prescriptions-table" class="data-table">
+        <thead>
+            <tr>
+                <th>Prescription #</th>
+                <th>Patient</th>
+                <th>Prescriber</th>
+                <th>Date</th>
+                <th>Items</th>
+                <th>Status</th>
+                <th>Expiry Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="prescriptions-tbody">
+            <tr>
+                <td colspan="8" class="text-center">
+                    <div class="loading">
+                        <i class="fas fa-spinner fa-spin"></i> Loading prescriptions...
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <div class="table-footer">
+        <div class="table-info">
+            Showing <span id="prescriptions-showing-count">0</span> of <span id="prescriptions-total-count">0</span> prescriptions
+        </div>
+        <div class="pagination">
+            <button id="prescriptions-prev-page" class="btn btn-sm" disabled>
+                <i class="fas fa-chevron-left"></i> Previous
+            </button>
+            <span id="prescriptions-page-info">Page 1</span>
+            <button id="prescriptions-next-page" class="btn btn-sm" disabled>
+                Next <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Prescription Details Modal -->
+<div id="prescription-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Prescription #<span id="prescription-id"></span></h3>
+            <div class="prescription-status">
+                <span class="status-badge" id="prescription-status-badge">Pending</span>
+            </div>
+            <button class="close-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="prescription-details">
+                <div class="prescription-header">
+                    <div class="patient-info">
+                        <h4>Patient Information</h4>
+                        <p><strong>Name:</strong> <span id="patient-name"></span></p>
+                        <p><strong>Age:</strong> <span id="patient-age"></span></p>
+                        <p><strong>Gender:</strong> <span id="patient-gender"></span></p>
+                        <p><strong>Phone:</strong> <span id="patient-phone"></span></p>
+                        <p><strong>NHIS:</strong> <span id="patient-nhis"></span></p>
+                    </div>
+                    
+                    <div class="prescriber-info">
+                        <h4>Prescriber Information</h4>
+                        <p><strong>Name:</strong> <span id="prescriber-name"></span></p>
+                        <p><strong>License #:</strong> <span id="prescriber-license"></span></p>
+                        <p><strong>Facility:</strong> <span id="prescriber-facility"></span></p>
+                        <p><strong>Date:</strong> <span id="prescription-date"></span></p>
+                        <p><strong>Expiry:</strong> <span id="prescription-expiry"></span></p>
+                    </div>
+                </div>
+                
+                <div class="prescription-items">
+                    <h4>Medication</h4>
+                    <table class="items-table">
+                        <thead>
+                            <tr>
+                                <th>Medication</th>
+                                <th>Dosage</th>
+                                <th>Frequency</th>
+                                <th>Duration</th>
+                                <th>Quantity</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody id="prescription-items-tbody">
+                            <!-- Items will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="prescription-notes">
+                    <h4>Doctor's Notes</h4>
+                    <div id="prescription-notes" class="notes-content">
+                        <!-- Notes will be populated here -->
+                    </div>
+                </div>
+                
+                <div class="prescription-actions">
+                    <button id="print-prescription" class="btn btn-primary">
+                        <i class="fas fa-print"></i> Print Prescription
+                    </button>
+                    <button id="dispense-prescription" class="btn btn-success" disabled>
+                        <i class="fas fa-check"></i> Mark as Dispensed
+                    </button>
+                    <button id="cancel-prescription" class="btn btn-danger">
+                        <i class="fas fa-times"></i> Cancel Prescription
+                    </button>
+                </div>
+                
+                <div class="prescription-history">
+                    <h4>Dispensing History</h4>
+                    <div id="dispensing-history" class="history-content">
+                        <p>No dispensing history available.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- New Prescription Modal -->
+<div id="new-prescription-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>New Prescription</h3>
+            <div class="prescription-steps">
+                <div class="step active" data-step="1">Patient Info</div>
+                <div class="step" data-step="2">Medication</div>
+                <div class="step" data-step="3">Review</div>
+            </div>
+            <button class="close-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="new-prescription-form">
+                <!-- Step 1: Patient Information -->
+                <div class="form-step" id="step-1">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="patient-first-name">First Name *</label>
+                            <input type="text" id="patient-first-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="patient-last-name">Last Name *</label>
+                            <input type="text" id="patient-last-name" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="patient-dob">Date of Birth *</label>
+                            <input type="date" id="patient-dob" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="patient-gender">Gender *</label>
+                            <select id="patient-gender" required>
+                                <option value="">Select Gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="patient-phone">Phone Number *</label>
+                            <input type="tel" id="patient-phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="patient-email">Email</label>
+                            <input type="email" id="patient-email">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="patient-address">Address</label>
+                        <textarea id="patient-address" rows="2"></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="patient-nhis">NHIS Number</label>
+                            <input type="text" id="patient-nhis">
+                        </div>
+                        <div class="form-group">
+                            <label for="patient-allergies">Known Allergies</label>
+                            <input type="text" id="patient-allergies" placeholder="Enter known allergies">
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancel-prescription">
+                            <i class="fas fa-times"></i> Cancel
+                        </button>
+                        <button type="button" class="btn btn-primary next-step" data-next="2">
+                            Next <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Step 2: Medication -->
+                <div class="form-step hidden" id="step-2">
+                    <div class="medication-list" id="medication-list">
+                        <!-- Medication items will be added here -->
+                    </div>
+                    
+                    <button type="button" class="btn btn-sm btn-secondary" id="add-medication">
+                        <i class="fas fa-plus"></i> Add Medication
+                    </button>
+                    
+                    <div class="form-group">
+                        <label for="prescriber-notes">Doctor's Notes</label>
+                        <textarea id="prescriber-notes" rows="3" placeholder="Enter any additional notes or instructions"></textarea>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary prev-step" data-prev="1">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <button type="button" class="btn btn-primary next-step" data-next="3">
+                            Next <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Step 3: Review -->
+                <div class="form-step hidden" id="step-3">
+                    <div class="review-section">
+                        <h4>Patient Information</h4>
+                        <div id="review-patient-info"></div>
+                    </div>
+                    
+                    <div class="review-section">
+                        <h4>Medication</h4>
+                        <div id="review-medication"></div>
+                    </div>
+                    
+                    <div class="review-section">
+                        <h4>Doctor's Notes</h4>
+                        <div id="review-notes"></div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary prev-step" data-prev="2">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-save"></i> Save Prescription
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Medication Item Template (Hidden) -->
+<template id="medication-item-template">
+    <div class="medication-item">
+        <div class="medication-header">
+            <h5>Medication <span class="medication-number">1</span></h5>
+            <button type="button" class="btn btn-sm btn-icon remove-medication">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="form-row">
+            <div class="form-group">
+                <label>Medication *</label>
+                <select class="medication-select" required>
+                    <option value="">Select Medication</option>
+                    <!-- Will be populated from inventory -->
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Dosage *</label>
+                <div class="input-group">
+                    <input type="number" class="dosage" min="0.1" step="0.1" required>
+                    <select class="dosage-unit" required>
+                        <option value="mg">mg</option>
+                        <option value="mcg">mcg</option>
+                        <option value="g">g</option>
+                        <option value="ml">ml</option>
+                        <option value="tsp">tsp</option>
+                        <option value="tbsp">tbsp</option>
+                        <option value="puff">puff</option>
+                        <option value="drop">drop</option>
+                        <option value="patch">patch</option>
+                        <option value="unit">unit</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        
+        <div class="form-row">
+            <div class="form-group">
+                <label>Frequency *</label>
+                <select class="frequency" required>
+                    <option value="">Select Frequency</option>
+                    <option value="OD">Once daily (OD)</option>
+                    <option value="BD">Twice daily (BD)</option>
+                    <option value="TDS">Three times daily (TDS)</option>
+                    <option value="QID">Four times daily (QID)</option>
+                    <option value="Q4H">Every 4 hours</option>
+                    <option value="Q6H">Every 6 hours</option>
+                    <option value="Q8H">Every 8 hours</option>
+                    <option value="Q12H">Every 12 hours</option>
+                    <option value="QWK">Once weekly</option>
+                    <option value="PRN">As needed (PRN)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Duration *</label>
+                <div class="input-group">
+                    <input type="number" class="duration" min="1" value="7" required>
+                    <select class="duration-unit" required>
+                        <option value="days">Days</option>
+                        <option value="weeks">Weeks</option>
+                        <option value="months">Months</option>
+                        <option value="indefinite">Indefinite</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        
+        <div class="form-row">
+            <div class="form-group">
+                <label>Quantity *</label>
+                <input type="number" class="quantity" min="1" value="1" required>
+            </div>
+            <div class="form-group">
+                <label>Refills</label>
+                <input type="number" class="refills" min="0" value="0">
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label>Instructions</label>
+            <textarea class="instructions" rows="2" placeholder="Special instructions for this medication"></textarea>
+        </div>
+    </div>
+</template>

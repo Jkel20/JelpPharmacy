@@ -1,0 +1,331 @@
+<div class="page-header">
+    <h2><i class="fas fa-chart-bar"></i> Reports & Analytics</h2>
+    <div class="header-actions">
+        <button id="export-report-btn" class="btn btn-secondary">
+            <i class="fas fa-file-export"></i> Export
+        </button>
+        <button id="print-report-btn" class="btn btn-secondary">
+            <i class="fas fa-print"></i> Print
+        </button>
+    </div>
+</div>
+
+<div class="reports-container">
+    <div class="reports-sidebar">
+        <div class="report-categories">
+            <h4>Report Categories</h4>
+            <ul>
+                <li class="active" data-category="sales">
+                    <i class="fas fa-shopping-cart"></i> Sales Reports
+                </li>
+                <li data-category="inventory">
+                    <i class="fas fa-boxes"></i> Inventory Reports
+                </li>
+                <li data-category="financial">
+                    <i class="fas fa-money-bill-wave"></i> Financial Reports
+                </li>
+                <li data-category="prescriptions">
+                    <i class="fas fa-prescription-bottle"></i> Prescription Reports
+                </li>
+                <li data-category="customers">
+                    <i class="fas fa-users"></i> Customer Reports
+                </li>
+                <li data-category="suppliers">
+                    <i class="fas fa-truck"></i> Supplier Reports
+                </li>
+                <li data-category="tax">
+                    <i class="fas fa-receipt"></i> Tax Reports
+                </li>
+            </ul>
+        </div>
+        
+        <div class="saved-reports">
+            <div class="section-header">
+                <h4>Saved Reports</h4>
+                <button id="save-report-btn" class="btn btn-sm btn-link">
+                    <i class="fas fa-save"></i> Save
+                </button>
+            </div>
+            <ul id="saved-reports-list">
+                <li>No saved reports</li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="reports-content">
+        <div class="report-filters">
+            <div class="filter-group">
+                <label for="report-type">Report Type:</label>
+                <select id="report-type" class="form-control">
+                    <option value="">Select a report type</option>
+                    <optgroup label="Sales Reports" class="sales-reports">
+                        <option value="sales-summary">Sales Summary</option>
+                        <option value="sales-by-category">Sales by Category</option>
+                        <option value="sales-by-product">Sales by Product</option>
+                        <option value="sales-by-customer">Sales by Customer</option>
+                        <option value="sales-by-staff">Sales by Staff</option>
+                        <option value="hourly-sales">Hourly Sales</option>
+                    </optgroup>
+                    <optgroup label="Inventory Reports" class="inventory-reports">
+                        <option value="inventory-summary">Inventory Summary</option>
+                        <option value="low-stock">Low Stock Alert</option>
+                        <option value="expiring-soon">Expiring Soon</option>
+                        <option value="stock-movement">Stock Movement</option>
+                        <option value="stock-valuation">Stock Valuation</option>
+                    </optgroup>
+                    <optgroup label="Financial Reports" class="financial-reports">
+                        <option value="profit-loss">Profit & Loss</option>
+                        <option value="revenue-by-category">Revenue by Category</option>
+                        <option value="expense-report">Expense Report</option>
+                        <option value="tax-summary">Tax Summary</option>
+                    </optgroup>
+                    <optgroup label="Prescription Reports" class="prescriptions-reports">
+                        <option value="prescription-summary">Prescription Summary</option>
+                        <option value="prescription-by-doctor">By Prescribing Doctor</option>
+                        <option value="prescription-by-drug">By Drug</option>
+                    </optgroup>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label for="date-range">Date Range:</label>
+                <select id="date-range" class="form-control">
+                    <option value="today">Today</option>
+                    <option value="yesterday">Yesterday</option>
+                    <option value="this-week" selected>This Week</option>
+                    <option value="last-week">Last Week</option>
+                    <option value="this-month">This Month</option>
+                    <option value="last-month">Last Month</option>
+                    <option value="this-year">This Year</option>
+                    <option value="last-year">Last Year</option>
+                    <option value="custom">Custom Range</option>
+                </select>
+            </div>
+            
+            <div id="custom-date-range" class="filter-group hidden">
+                <label>From:</label>
+                <input type="date" id="start-date" class="form-control">
+                <label>To:</label>
+                <input type="date" id="end-date" class="form-control">
+            </div>
+            
+            <button id="generate-report" class="btn btn-primary">
+                <i class="fas fa-sync"></i> Generate
+            </button>
+            
+            <div class="filter-actions">
+                <button id="reset-filters" class="btn btn-sm btn-link">
+                    <i class="fas fa-undo"></i> Reset
+                </button>
+            </div>
+        </div>
+        
+        <div class="report-content">
+            <div class="report-header">
+                <h3 id="report-title">Report Title</h3>
+                <div class="report-meta">
+                    <span id="report-date-range">Date Range</span>
+                    <span id="report-generated">Generated: Just now</span>
+                </div>
+            </div>
+            
+            <div class="report-summary">
+                <div class="summary-cards" id="report-summary-cards">
+                    <!-- Summary cards will be populated here -->
+                </div>
+            </div>
+            
+            <div class="report-charts">
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h4>Sales Overview</h4>
+                        <div class="chart-actions">
+                            <button class="btn btn-sm btn-icon"><i class="fas fa-download"></i></button>
+                            <button class="btn btn-sm btn-icon"><i class="fas fa-expand"></i></button>
+                        </div>
+                    </div>
+                    <div class="chart" id="sales-chart">
+                        <div class="chart-placeholder">
+                            <i class="fas fa-chart-line"></i>
+                            <p>Select a report to view charts</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h4>Top Selling Products</h4>
+                        <div class="chart-actions">
+                            <button class="btn btn-sm btn-icon"><i class="fas fa-download"></i></button>
+                            <button class="btn btn-sm btn-icon"><i class="fas fa-expand"></i></button>
+                        </div>
+                    </div>
+                    <div class="chart" id="products-chart">
+                        <div class="chart-placeholder">
+                            <i class="fas fa-chart-pie"></i>
+                            <p>Top products will appear here</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="report-table-container">
+                <div class="table-actions">
+                    <div class="table-export">
+                        <button class="btn btn-sm btn-secondary">
+                            <i class="fas fa-file-excel"></i> Export to Excel
+                        </button>
+                        <button class="btn btn-sm btn-secondary">
+                            <i class="fas fa-file-pdf"></i> Export to PDF
+                        </button>
+                    </div>
+                    <div class="table-pagination">
+                        <span>Rows per page:</span>
+                        <select class="form-control form-control-sm">
+                            <option>10</option>
+                            <option selected>25</option>
+                            <option>50</option>
+                            <option>100</option>
+                            <option>All</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="data-table" id="report-data-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Transaction ID</th>
+                                <th>Product</th>
+                                <th>Category</th>
+                                <th>Quantity</th>
+                                <th>Unit Price</th>
+                                <th>Discount</th>
+                                <th>Tax</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="9" class="text-center">
+                                    <div class="no-data">
+                                        <i class="fas fa-chart-bar"></i>
+                                        <p>No data available. Generate a report to view data.</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="table-footer">
+                    <div class="table-info">
+                        Showing 0 to 0 of 0 entries
+                    </div>
+                    <div class="pagination">
+                        <button class="btn btn-sm" disabled>
+                            <i class="fas fa-chevron-left"></i> Previous
+                        </button>
+                        <span>Page 1</span>
+                        <button class="btn btn-sm" disabled>
+                            Next <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Report Settings Modal -->
+<div id="report-settings-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Report Settings</h3>
+            <button class="close-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="report-settings-form">
+                <div class="form-group">
+                    <label for="report-name">Report Name *</label>
+                    <input type="text" id="report-name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="report-description">Description</label>
+                    <textarea id="report-description" rows="3"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Columns to Display</label>
+                    <div class="columns-selector">
+                        <div class="column-option">
+                            <input type="checkbox" id="col-date" checked>
+                            <label for="col-date">Date</label>
+                        </div>
+                        <div class="column-option">
+                            <input type="checkbox" id="col-transaction" checked>
+                            <label for="col-transaction">Transaction ID</label>
+                        </div>
+                        <div class="column-option">
+                            <input type="checkbox" id="col-product" checked>
+                            <label for="col-product">Product</label>
+                        </div>
+                        <div class="column-option">
+                            <input type="checkbox" id="col-category" checked>
+                            <label for="col-category">Category</label>
+                        </div>
+                        <div class="column-option">
+                            <input type="checkbox" id="col-quantity" checked>
+                            <label for="col-quantity">Quantity</label>
+                        </div>
+                        <div class="column-option">
+                            <input type="checkbox" id="col-price" checked>
+                            <label for="col-price">Unit Price</label>
+                        </div>
+                        <div class="column-option">
+                            <input type="checkbox" id="col-discount" checked>
+                            <label for="col-discount">Discount</label>
+                        </div>
+                        <div class="column-option">
+                            <input type="checkbox" id="col-tax" checked>
+                            <label for="col-tax">Tax</label>
+                        </div>
+                        <div class="column-option">
+                            <input type="checkbox" id="col-total" checked>
+                            <label for="col-total">Total</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Additional Options</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="show-charts" checked>
+                            <label for="show-charts">Show charts in report</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="show-summary" checked>
+                            <label for="show-summary">Show summary cards</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="show-details" checked>
+                            <label for="show-details">Show detailed data table</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancel-settings">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Save Settings
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

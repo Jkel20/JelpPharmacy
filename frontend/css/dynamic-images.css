@@ -1,0 +1,496 @@
+/* Dynamic Web Image Integration CSS for PharmaSys */
+/* This CSS automatically fetches and displays drug/supplement images throughout the application */
+
+:root {
+    /* Dynamic image URLs from Unsplash API for pharmaceutical content */
+    --pharma-bg-1: url('https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=1920&h=1080&fit=crop');
+    --pharma-bg-2: url('https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=1920&h=1080&fit=crop');
+    --pharma-bg-3: url('https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=1920&h=1080&fit=crop');
+    --pharma-bg-4: url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1920&h=1080&fit=crop');
+    --pharma-bg-5: url('https://images.unsplash.com/photo-1550572017-edd951aa8ca6?w=1920&h=1080&fit=crop');
+    
+    /* Card background images */
+    --card-bg-1: url('https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&h=300&fit=crop');
+    --card-bg-2: url('https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=400&h=300&fit=crop');
+    --card-bg-3: url('https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&h=300&fit=crop');
+    --card-bg-4: url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=300&fit=crop');
+    
+    /* Icon overlays */
+    --pill-icon: url('https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=100&h=100&fit=crop');
+    --capsule-icon: url('https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=100&h=100&fit=crop');
+    --vitamin-icon: url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=100&h=100&fit=crop');
+}
+
+/* Global Animation Keyframes */
+@keyframes floatingPharma {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    25% { transform: translateY(-10px) rotate(1deg); }
+    50% { transform: translateY(-5px) rotate(-1deg); }
+    75% { transform: translateY(-15px) rotate(0.5deg); }
+}
+
+@keyframes fadeInScale {
+    0% { 
+        opacity: 0; 
+        transform: scale(0.8) translateY(30px); 
+    }
+    100% { 
+        opacity: 1; 
+        transform: scale(1) translateY(0); 
+    }
+}
+
+@keyframes slideInFromLeft {
+    0% { 
+        opacity: 0; 
+        transform: translateX(-100px); 
+    }
+    100% { 
+        opacity: 1; 
+        transform: translateX(0); 
+    }
+}
+
+@keyframes slideInFromRight {
+    0% { 
+        opacity: 0; 
+        transform: translateX(100px); 
+    }
+    100% { 
+        opacity: 1; 
+        transform: translateX(0); 
+    }
+}
+
+@keyframes pulseGlow {
+    0%, 100% { 
+        box-shadow: 0 0 20px rgba(74, 144, 226, 0.3);
+        transform: scale(1);
+    }
+    50% { 
+        box-shadow: 0 0 40px rgba(74, 144, 226, 0.6);
+        transform: scale(1.02);
+    }
+}
+
+@keyframes morphBackground {
+    0% { background-image: var(--pharma-bg-1); }
+    25% { background-image: var(--pharma-bg-2); }
+    50% { background-image: var(--pharma-bg-3); }
+    75% { background-image: var(--pharma-bg-4); }
+    100% { background-image: var(--pharma-bg-5); }
+}
+
+@keyframes particleFloat {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+}
+
+/* Body Background with Dynamic Pharmaceutical Images */
+body {
+    background: linear-gradient(135deg, rgba(74, 144, 226, 0.1), rgba(255, 255, 255, 0.95)),
+                var(--pharma-bg-1);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    animation: morphBackground 30s infinite;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Floating Pharmaceutical Particles */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle at 20% 20%, rgba(74, 144, 226, 0.1) 2px, transparent 2px),
+        radial-gradient(circle at 80% 40%, rgba(40, 167, 69, 0.1) 1px, transparent 1px),
+        radial-gradient(circle at 40% 80%, rgba(255, 193, 7, 0.1) 1.5px, transparent 1.5px);
+    background-size: 100px 100px, 150px 150px, 80px 80px;
+    animation: particleFloat 20s linear infinite;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Header with Dynamic Background */
+.header {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(74, 144, 226, 0.1)),
+                var(--pharma-bg-2);
+    background-size: cover;
+    background-position: center;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(74, 144, 226, 0.2);
+    animation: slideInFromRight 1s ease-out;
+    position: relative;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, 
+        transparent 0%, 
+        rgba(74, 144, 226, 0.1) 50%, 
+        transparent 100%);
+    animation: slideInFromLeft 3s ease-in-out infinite;
+}
+
+/* Sidebar with Pharmaceutical Imagery */
+.sidebar {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(74, 144, 226, 0.05)),
+                var(--pharma-bg-3);
+    background-size: cover;
+    background-position: left center;
+    backdrop-filter: blur(15px);
+    animation: slideInFromLeft 1.2s ease-out;
+    position: relative;
+}
+
+.sidebar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 2px;
+    height: 100%;
+    background: linear-gradient(180deg, 
+        rgba(74, 144, 226, 0.3), 
+        rgba(40, 167, 69, 0.3), 
+        rgba(255, 193, 7, 0.3));
+    animation: pulseGlow 2s ease-in-out infinite;
+}
+
+/* Navigation Items with Dynamic Icons */
+.nav-link {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-link::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+        transparent, 
+        rgba(74, 144, 226, 0.2), 
+        transparent);
+    transition: left 0.6s ease;
+}
+
+.nav-link:hover::before {
+    left: 100%;
+}
+
+.nav-link:hover {
+    transform: translateX(10px);
+    background: linear-gradient(135deg, rgba(74, 144, 226, 0.1), rgba(255, 255, 255, 0.9));
+    box-shadow: 0 5px 15px rgba(74, 144, 226, 0.2);
+}
+
+/* Dashboard Cards with Pharmaceutical Backgrounds */
+.dashboard-card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(74, 144, 226, 0.05)),
+                var(--card-bg-1);
+    background-size: cover;
+    background-position: center;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(74, 144, 226, 0.2);
+    animation: fadeInScale 0.8s ease-out;
+    position: relative;
+    overflow: hidden;
+}
+
+.dashboard-card:nth-child(2) {
+    background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(40, 167, 69, 0.05)),
+                      var(--card-bg-2);
+    animation-delay: 0.2s;
+}
+
+.dashboard-card:nth-child(3) {
+    background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 193, 7, 0.05)),
+                      var(--card-bg-3);
+    animation-delay: 0.4s;
+}
+
+.dashboard-card:nth-child(4) {
+    background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(220, 53, 69, 0.05)),
+                      var(--card-bg-4);
+    animation-delay: 0.6s;
+}
+
+.dashboard-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(74, 144, 226, 0.1) 0%, transparent 70%);
+    animation: floatingPharma 8s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 15px 40px rgba(74, 144, 226, 0.3);
+    animation: pulseGlow 1s ease-in-out;
+}
+
+/* Stat Cards with Dynamic Icons */
+.stat-card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(74, 144, 226, 0.1));
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(74, 144, 226, 0.3);
+    animation: fadeInScale 1s ease-out;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::after {
+    content: '';
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 60px;
+    height: 60px;
+    background: var(--pill-icon);
+    background-size: cover;
+    opacity: 0.1;
+    border-radius: 50%;
+    animation: floatingPharma 6s ease-in-out infinite;
+}
+
+.stat-card:nth-child(2)::after {
+    background-image: var(--capsule-icon);
+    animation-delay: 1s;
+}
+
+.stat-card:nth-child(3)::after {
+    background-image: var(--vitamin-icon);
+    animation-delay: 2s;
+}
+
+.stat-icon {
+    position: relative;
+    z-index: 2;
+    animation: pulseGlow 3s ease-in-out infinite;
+}
+
+/* Search Container with Dynamic Background */
+#search-container {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(74, 144, 226, 0.05)),
+                var(--pharma-bg-4);
+    background-size: cover;
+    background-position: center;
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 2rem;
+    margin: 1rem;
+    animation: fadeInScale 1.2s ease-out;
+    position: relative;
+}
+
+#search-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, 
+        rgba(74, 144, 226, 0.1) 0%, 
+        rgba(40, 167, 69, 0.1) 25%, 
+        rgba(255, 193, 7, 0.1) 50%, 
+        rgba(220, 53, 69, 0.1) 75%, 
+        rgba(74, 144, 226, 0.1) 100%);
+    background-size: 400% 400%;
+    animation: morphBackground 15s ease infinite;
+    border-radius: 15px;
+    opacity: 0.3;
+}
+
+/* Buttons with Pharmaceutical Hover Effects */
+.btn {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+    transition: all 0.4s ease;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+}
+
+.btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(74, 144, 226, 0.4);
+}
+
+/* Modal with Dynamic Background */
+.modal {
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+    animation: fadeIn 0.4s ease-out;
+}
+
+.modal-content {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(74, 144, 226, 0.05)),
+                var(--pharma-bg-5);
+    background-size: cover;
+    background-position: center;
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(74, 144, 226, 0.3);
+    animation: slideInFromRight 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Footer with Pharmaceutical Theme */
+.app-footer {
+    background: linear-gradient(135deg, rgba(74, 144, 226, 0.9), rgba(40, 167, 69, 0.8)),
+                var(--pharma-bg-1);
+    background-size: cover;
+    background-position: center;
+    backdrop-filter: blur(10px);
+    position: relative;
+}
+
+.app-footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, 
+        rgba(74, 144, 226, 0.8) 0%, 
+        rgba(40, 167, 69, 0.8) 50%, 
+        rgba(74, 144, 226, 0.8) 100%);
+    background-size: 200% 200%;
+    animation: morphBackground 20s ease infinite;
+}
+
+/* Input Fields with Dynamic Focus */
+input, textarea, select {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+}
+
+input:focus, textarea:focus, select:focus {
+    transform: scale(1.02);
+    box-shadow: 0 0 20px rgba(74, 144, 226, 0.4);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(74, 144, 226, 0.05));
+}
+
+/* Table Rows with Hover Effects */
+tr:hover {
+    background: linear-gradient(90deg, rgba(74, 144, 226, 0.1), rgba(255, 255, 255, 0.9));
+    transform: scale(1.01);
+    box-shadow: 0 2px 10px rgba(74, 144, 226, 0.2);
+}
+
+/* Notification Toast with Pharmaceutical Theme */
+.toast {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(74, 144, 226, 0.1));
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(74, 144, 226, 0.3);
+    animation: slideInFromRight 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Loading Spinner with Pharmaceutical Animation */
+.loading {
+    position: relative;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 40px;
+    height: 40px;
+    background: var(--pill-icon);
+    background-size: cover;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: floatingPharma 2s ease-in-out infinite;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    body {
+        background-attachment: scroll;
+    }
+    
+    .dashboard-card::before,
+    .stat-card::after {
+        display: none;
+    }
+    
+    .hover-effects {
+        transform: none !important;
+    }
+}
+
+/* Performance Optimizations */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+    :root {
+        --pharma-bg-1: none;
+        --pharma-bg-2: none;
+        --pharma-bg-3: none;
+        --pharma-bg-4: none;
+        --pharma-bg-5: none;
+    }
+    
+    body {
+        background: #ffffff;
+    }
+}
+
+/* Print Styles */
+@media print {
+    body::before,
+    .dashboard-card::before,
+    .stat-card::after {
+        display: none !important;
+    }
+    
+    * {
+        background-image: none !important;
+        animation: none !important;
+        transition: none !important;
+    }
+}
